@@ -1,0 +1,185 @@
+/* What's Under the Field? - simple version
+   One page, plain HTML and CSS. No libraries. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #1b2a41;
+  background: #f3f6fa;
+}
+
+a { color: #1f5fa8; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { line-height: 1.1; margin: 0 0 12px; }
+h2 { font-size: 40px; text-transform: uppercase; color: #0d2c52; }
+h3 { font-size: 19px; margin-top: 22px; }
+p { margin: 0 0 12px; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 10px 20px;
+  background: #0d2c52;
+}
+.topbar a { color: #ffffff; text-decoration: none; font-size: 15px; }
+.topbar a:hover { text-decoration: underline; }
+.topbar .home { font-weight: bold; margin-right: auto; }
+
+/* ---------- cover ---------- */
+.cover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.cover h1 { font-size: 64px; text-transform: uppercase; color: #0d2c52; }
+.cover .question { font-size: 21px; }
+.cover .byline { font-weight: bold; }
+.cover-photo { margin: 0; }
+.cover-photo img { border: 2px solid #0d2c52; }
+
+/* ---------- sections ---------- */
+main { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; }
+
+section {
+  background: #ffffff;
+  border: 1px solid #c9d4e3;
+  border-top: 6px solid #0d2c52;
+  padding: 26px 28px;
+  margin-bottom: 28px;
+  scroll-margin-top: 60px;   /* so the sticky top bar does not cover the title */
+}
+
+.cols { display: grid; grid-template-columns: 3fr 2fr; gap: 30px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+
+.eyebrow, .label {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #5a6b85;
+  margin-bottom: 6px;
+}
+.lede { font-size: 20px; }
+.ask { font-size: 22px; font-weight: bold; color: #0d2c52; }
+.hint, .fine { font-size: 14px; color: #44546d; }
+.big { font-size: 56px; font-weight: bold; color: #0d2c52; margin-bottom: 16px; }
+.measure { font-weight: bold; border-top: 2px solid #0d2c52; padding-top: 6px; }
+.sequence { font-size: 14px; background: #eaf0f8; padding: 8px 12px; }
+.sequence span { font-weight: bold; text-transform: uppercase; margin-right: 8px; }
+
+.notes { padding-left: 24px; }
+.notes li { margin-bottom: 12px; }
+.date { display: block; font-size: 13px; font-weight: bold; text-transform: uppercase; color: #5a6b85; }
+
+/* ---------- small labels ---------- */
+.cite { font-size: 0.85em; }
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid #1f5fa8;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.badge {
+  display: inline-block;
+  padding: 1px 7px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  background: #0d2c52;
+  color: #ffffff;
+}
+.badge.secondary { background: #ffffff; color: #0d2c52; border: 1px solid #0d2c52; }
+.credit { display: block; font-size: 12px; color: #5a6b85; }
+.legend li, .key { margin-bottom: 12px; }
+
+/* ---------- photos and boxes ---------- */
+figure { margin: 0 0 20px; }
+figcaption { font-size: 14px; margin-top: 6px; }
+.photo img { width: 100%; border: 1px solid #0d2c52; }
+.map svg { width: 100%; height: auto; display: block; }
+.box { border: 2px solid #0d2c52; padding: 14px 16px; }
+.box-title { font-weight: bold; text-transform: uppercase; font-size: 14px; }
+
+/* ---------- simple charts ---------- */
+.bar { display: flex; margin: 10px 0; border: 2px solid #0d2c52; }
+.bar div { padding: 8px 10px; font-weight: bold; font-size: 14px; }
+.bar small { display: block; font-weight: normal; }
+.bar .a { background: #0d2c52; color: #ffffff; }
+.bar .b { background: #dbe6f4; }
+
+.row { display: grid; grid-template-columns: 70px 1fr 70px; gap: 10px; align-items: center; margin-bottom: 6px; font-size: 14px; }
+.track { background: #dbe6f4; height: 18px; }
+.fill { background: #0d2c52; height: 18px; }
+
+.flow { padding-left: 22px; }
+.flow li { margin-bottom: 8px; }
+.flow .none { color: #b3261e; }
+
+.plain { border-collapse: collapse; width: 100%; }
+.plain td { border-bottom: 1px solid #c9d4e3; padding: 6px 0; }
+.num { text-align: right; font-weight: bold; }
+
+/* ---------- year photos ---------- */
+.year-buttons { display: flex; margin: 8px 0; }
+.year-buttons button {
+  flex: 1;
+  padding: 8px 0;
+  font-size: 15px;
+  font-weight: bold;
+  background: #ffffff;
+  border: 1px solid #0d2c52;
+  cursor: pointer;
+}
+.year-buttons button.on { background: #0d2c52; color: #ffffff; }
+
+/* ---------- final score ---------- */
+.answer { background: #eaf0f8; border-left: 6px solid #0d2c52; padding: 14px 18px; margin-bottom: 16px; font-size: 19px; }
+.tally { font-size: 22px; }
+.score { width: 100%; border-collapse: collapse; margin: 18px 0; }
+.score th, .score td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid #c9d4e3; }
+.score thead th { background: #0d2c52; color: #ffffff; font-size: 13px; text-transform: uppercase; }
+.score .group th { background: #eaf0f8; }
+.score .group span { font-weight: normal; margin-left: 10px; }
+.score .evidence td { border-bottom: 2px solid #0d2c52; font-size: 15px; }
+.score small { display: block; font-size: 12px; color: #5a6b85; }
+.stamp { display: inline-block; padding: 2px 8px; border: 2px solid; font-weight: bold; text-transform: uppercase; font-size: 13px; }
+.stamp.kept { color: #1b6b3a; }
+.stamp.partly { color: #9a5b00; }
+.stamp.void { color: #b3261e; border-style: dashed; }
+summary { cursor: pointer; font-weight: bold; color: #1f5fa8; }
+
+/* ---------- questions, sources, footer ---------- */
+.button { display: inline-block; padding: 10px 16px; margin-right: 8px; background: #0d2c52; color: #ffffff; text-decoration: none; font-weight: bold; }
+.works { list-style: none; padding: 0; }
+.works li { padding: 12px 0; border-bottom: 1px solid #c9d4e3; scroll-margin-top: 60px; }
+.works li:target { background: #fff6cc; }   /* highlights the source you just clicked */
+.mla { padding-left: 2em; text-indent: -2em; margin-bottom: 6px; overflow-wrap: anywhere; }   /* hanging indent, MLA style */
+.kind { margin-bottom: 4px; }
+.cited-on { font-size: 13px; color: #5a6b85; margin: 6px 0 0; }
+footer { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; font-size: 13px; color: #44546d; }
+
+/* ---------- phones and small screens ---------- */
+@media (max-width: 800px) {
+  .cover, .cols { grid-template-columns: 1fr; }
+  .grid4 { grid-template-columns: 1fr 1fr; }
+  .cover h1 { font-size: 42px; }
+  h2 { font-size: 30px; }
+  .topbar .home { width: 100%; }
+}
